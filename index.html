@@ -46,7 +46,7 @@
     </script>
 
     <style>
-        /* Base resets & custom scrollbars */
+        /* Base resets & editorial polish */
         body {
             background-color: #F8F6F1;
             color: #0B192C;
@@ -56,230 +56,117 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Editorial subtle dot grain */
+        /* Subtle architectural dot grain */
         .editorial-grain {
-            background-image: radial-gradient(rgba(11, 25, 44, 0.032) 1px, transparent 0);
+            background-image: radial-gradient(rgba(11, 25, 44, 0.04) 1px, transparent 0);
             background-size: 28px 28px;
         }
 
-        /* 1. Elegant Intro Splash / Preloader */
+        /* 1. Elegant Preloader */
         #preloader {
             position: fixed;
             inset: 0;
-            z-index: 100;
+            z-index: 120;
             background: #060E1A;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
         }
-        #preloader.preloader-exit {
-            transform: translateY(-100%);
+        #preloader.preloader-done {
+            opacity: 0;
+            visibility: hidden;
             pointer-events: none;
         }
         .preloader-logo-wrap {
-            animation: logoScaleIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: logoScaleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             opacity: 0;
-            transform: scale(0.88) translateY(10px);
+            transform: scale(0.9) translateY(10px);
         }
         @keyframes logoScaleIn {
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-        .shimmer-sweep {
-            position: relative;
-            overflow: hidden;
-        }
-        .shimmer-sweep::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 80%;
-            height: 100%;
-            background: linear-gradient(110deg, transparent 20%, rgba(232, 200, 122, 0.35) 50%, transparent 80%);
-            animation: metallicSweep 1.1s ease-in-out 0.15s forwards;
-        }
-        @keyframes metallicSweep {
-            to { left: 140%; }
+            to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        /* 2. Top Scroll Progress Indicator */
-        #scrollProgress {
+        /* 2. Hairline Top Gold Progress Sweep (Deterministic 320ms transition indicator) */
+        #navProgress {
             position: fixed;
             top: 0;
             left: 0;
             height: 2.5px;
             width: 0%;
-            z-index: 90;
+            z-index: 110;
             background: linear-gradient(90deg, #B87333, #E8C87A, #C5A059);
-            transition: width 0.08s linear;
-        }
-
-        /* 3. Scroll-Driven Reveal Choreography */
-        .reveal {
             opacity: 0;
-            transform: translateY(34px);
-            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: opacity, transform;
+            pointer-events: none;
+            transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
         }
-        .reveal-scale {
-            opacity: 0;
-            transform: scale(0.94) translateY(20px);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal-left {
-            opacity: 0;
-            transform: translateX(-28px);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal-right {
-            opacity: 0;
-            transform: translateX(28px);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.is-visible,
-        .reveal-scale.is-visible,
-        .reveal-left.is-visible,
-        .reveal-right.is-visible {
+        #navProgress.is-loading {
             opacity: 1;
-            transform: translate(0, 0) scale(1);
+            width: 100%;
         }
-        .delay-1 { transition-delay: 0.1s; }
-        .delay-2 { transition-delay: 0.2s; }
-        .delay-3 { transition-delay: 0.3s; }
-        .delay-4 { transition-delay: 0.4s; }
 
-        /* 4. Ambient Floating Glow behind Hero */
+        /* 3. Ambient Floating Orbs */
         .hero-aura {
             position: absolute;
-            width: 560px;
-            height: 560px;
+            width: 520px;
+            height: 520px;
             border-radius: 50%;
             filter: blur(110px);
-            opacity: 0.22;
+            opacity: 0.2;
             pointer-events: none;
-            animation: auraFloat 11s ease-in-out infinite alternate;
+            animation: auraFloat 12s ease-in-out infinite alternate;
         }
         @keyframes auraFloat {
-            0% { transform: translate(-20px, -10px) scale(1); }
-            100% { transform: translate(30px, 24px) scale(1.08); }
+            0% { transform: translate(-18px, -10px) scale(1); }
+            100% { transform: translate(28px, 22px) scale(1.07); }
         }
 
-        /* Interactive 3D Hero Dashboard Card */
-        .dashboard-stage {
-            perspective: 1400px;
-        }
-        .dashboard-card {
-            transform-style: preserve-3d;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
-            box-shadow: 0 36px 72px -20px rgba(11, 25, 44, 0.25), 0 0 0 1px rgba(197, 160, 89, 0.24);
-        }
-
-        /* 6. Magnetic Button Metallic Shimmer */
-        .btn-shimmer {
-            position: relative;
-            overflow: hidden;
-        }
-        .btn-shimmer::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-            transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .btn-shimmer:hover::before {
-            left: 140%;
-        }
-
-        /* Card Spotlight Lift */
-        .spotlight-card {
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.4s ease;
-        }
-        .spotlight-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 24px 48px -18px rgba(11, 25, 44, 0.16), 0 0 0 1px rgba(197, 160, 89, 0.45);
-        }
-
-        /* Glassmorphism navbar */
-        .glass-nav {
-            background: rgba(248, 246, 241, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(11, 25, 44, 0.08);
-        }
-
-        /* Animated Uptime Bars */
-        .uptime-bar {
-            animation: barPulse 3.2s ease-in-out infinite;
-        }
-        @keyframes barPulse {
-            0%, 100% { opacity: 0.78; transform: scaleY(1); }
-            50% { opacity: 1; transform: scaleY(1.06); }
-        }
-
-        /* Cinematic Multi-View SPA Curtain Sweep Transition */
-        #pageCurtain {
-            position: fixed;
-            inset: 0;
-            z-index: 80;
-            background: linear-gradient(135deg, #060E1A 0%, #0B192C 55%, #132742 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            pointer-events: none;
-            transform: translateY(100%);
-            transition: transform 0.42s cubic-bezier(0.77, 0, 0.175, 1);
-            border-top: 2px solid #C5A059;
-            border-bottom: 2px solid #C5A059;
-        }
-        #pageCurtain.entering {
-            transform: translateY(0%);
-            pointer-events: auto;
-        }
-        #pageCurtain.exiting {
-            transform: translateY(-100%);
-        }
-        #pageCurtain .curtain-logo {
-            opacity: 0;
-            transform: scale(0.88);
-            transition: opacity 0.25s ease 0.1s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
-        }
-        #pageCurtain.entering .curtain-logo {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        /* SPA Page Views */
+        /* 4. Reliable Apple-Class Multi-View Transitions */
         .page-view {
             display: none;
-            min-height: 100vh;
+            min-height: calc(100vh - 5rem);
             padding-top: 5.5rem;
-            padding-bottom: 2rem;
             opacity: 0;
-            filter: blur(8px);
-            transform: translateY(18px);
-            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(18px) scale(0.985);
+            filter: blur(6px);
+            transition:
+                opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform, filter;
         }
-        .page-view.active-page {
+        .page-view.is-active {
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
         }
-        .page-view.view-entered {
+        .page-view.is-visible {
             opacity: 1;
-            filter: blur(0px);
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+            pointer-events: auto;
         }
 
-        /* Sliding Navbar Active Pill */
+        /* Staggered child entrances inside active page */
+        .page-view .stagger-item {
+            opacity: 0;
+            transform: translateY(18px);
+            transition:
+                opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .page-view.is-visible .stagger-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .page-view.is-visible .stagger-1 { transition-delay: 0.05s; }
+        .page-view.is-visible .stagger-2 { transition-delay: 0.12s; }
+        .page-view.is-visible .stagger-3 { transition-delay: 0.19s; }
+        .page-view.is-visible .stagger-4 { transition-delay: 0.26s; }
+        .page-view.is-visible .stagger-5 { transition-delay: 0.33s; }
+
+        /* 5. Sliding Navbar Pill */
         .nav-pill-container {
             position: relative;
         }
@@ -289,7 +176,7 @@
             bottom: 4px;
             border-radius: 9999px;
             background: #0B192C;
-            box-shadow: 0 4px 12px rgba(11, 25, 44, 0.18);
+            box-shadow: 0 4px 14px rgba(11, 25, 44, 0.18);
             transition: left 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
             z-index: 0;
         }
@@ -302,72 +189,120 @@
             color: #E8C87A;
         }
 
-        /* Spring Modal / Drawer Transitions */
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(248, 246, 241, 0.84);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(11, 25, 44, 0.08);
+        }
+
+        /* 6. Interactive 3D Hero Dashboard */
+        .dashboard-stage {
+            perspective: 1400px;
+        }
+        .dashboard-card {
+            transform-style: preserve-3d;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+            box-shadow: 0 36px 72px -20px rgba(11, 25, 44, 0.26), 0 0 0 1px rgba(197, 160, 89, 0.26);
+        }
+
+        /* Button Metallic Shimmer */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+            transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-shimmer:hover::before {
+            left: 140%;
+        }
+
+        /* Card Spotlight Hover */
+        .spotlight-card {
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease, border-color 0.35s ease;
+        }
+        .spotlight-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 48px -18px rgba(11, 25, 44, 0.16), 0 0 0 1px rgba(197, 160, 89, 0.45);
+        }
+
+        /* Animated SVG Data Pulses */
+        .data-pulse-line {
+            stroke-dasharray: 6 10;
+            animation: dashFlow 2.6s linear infinite;
+        }
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -32; }
+        }
+
+        /* Animated Uptime Ring */
+        .uptime-ring-progress {
+            stroke-dasharray: 282.7;
+            stroke-dashoffset: 2.8;
+            transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Spring Modals */
         .modal-backdrop {
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.35s ease;
+            transition: opacity 0.3s ease;
         }
         .modal-backdrop.open {
             opacity: 1;
             pointer-events: auto;
         }
         .modal-panel {
-            transform: translateY(28px) scale(0.95);
+            transform: translateY(24px) scale(0.96);
             opacity: 0;
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
         }
         .modal-backdrop.open .modal-panel {
             transform: translateY(0) scale(1);
             opacity: 1;
         }
 
-        /* Custom scrollbar */
+        /* Custom subtle scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #F8F6F1; }
         ::-webkit-scrollbar-thumb { background: rgba(11, 25, 44, 0.22); border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="editorial-grain selection:bg-gold selection:text-navy">
 
-    <!-- Ultra-thin Top Scroll Progress Indicator -->
-    <div id="scrollProgress"></div>
+    <!-- Hairline Top Gold Progress Sweep -->
+    <div id="navProgress" aria-hidden="true"></div>
 
-    <!-- Reusable Inline SVG Definitions for MK Infinites Brushed Gold & Copper Logo -->
-    <svg class="hidden" aria-hidden="true">
-        <defs>
-            <linearGradient id="mkGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#E8C87A"/>
-                <stop offset="50%" stop-color="#D4AF61"/>
-                <stop offset="100%" stop-color="#C5A059"/>
-            </linearGradient>
-            <linearGradient id="mkCopperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#D48C54"/>
-                <stop offset="60%" stop-color="#B87333"/>
-                <stop offset="100%" stop-color="#9A5C23"/>
-            </linearGradient>
-        </defs>
-    </svg>
-
-    <!-- 1. Elegant 1.1s Deep Navy Preloader -->
+    <!-- 1. Refined Preloader -->
     <div id="preloader" aria-hidden="true">
-        <div class="preloader-logo-wrap shimmer-sweep flex flex-col items-center gap-5 px-6">
-            <img src="7EB0B5BF-DF8C-4464-92A2-8271826D971E_2.PNG" alt="MK Infinites Logo" class="w-40 sm:w-52 h-auto rounded-2xl border border-gold/40 shadow-2xl object-contain" onerror="this.onerror=null; this.src='https://placehold.co/320x200/0B192C/E8C87A?text=MK+INFINITES';">
+        <div class="preloader-logo-wrap flex flex-col items-center gap-4 px-6">
+            <img src="./logo.PNG" alt="MK Infinites" class="w-40 sm:w-52 h-auto rounded-2xl border border-gold/40 shadow-2xl object-contain bg-navy" onerror="this.onerror=null; this.src='https://placehold.co/320x180/0B192C/E8C87A?text=MK+INFINITES';">
             <div class="text-center">
-                <div class="font-sans text-lg sm:text-xl font-bold tracking-[0.34em] text-gold-light uppercase">MK INFINITES</div>
-                <div class="font-sans text-[10px] tracking-[0.26em] text-alabaster/50 uppercase mt-1.5">MK Technologies &bull; MK Developers</div>
+                <div class="font-sans text-base sm:text-lg font-bold tracking-[0.34em] text-gold-light uppercase">MK INFINITES</div>
+                <div class="font-sans text-[10px] tracking-[0.26em] text-alabaster/55 uppercase mt-1">MK Technologies &bull; MK Developers</div>
             </div>
         </div>
     </div>
 
-    <!-- 2. Sticky Glassmorphic Navbar -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+    <!-- 2. Fixed Glassmorphic Navbar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-3">
-            <!-- Brand Logo Mark (Home Button) -->
+            <!-- Brand Home Button -->
             <button onclick="navigateTo('home')" class="flex items-center gap-3 group text-left shrink-0" aria-label="MK Infinites Home">
-                <div class="h-11 w-16 rounded-xl bg-navy flex items-center justify-center border border-gold/40 shadow-sm group-hover:border-gold transition-colors overflow-hidden p-0.5">
-                    <img src="7EB0B5BF-DF8C-4464-92A2-8271826D971E_2.PNG" alt="MK Infinites" class="w-full h-full object-cover rounded-[10px]" onerror="this.onerror=null; this.src='https://placehold.co/120x80/0B192C/E8C87A?text=MK';">
+                <div class="h-11 w-16 rounded-xl bg-navy flex items-center justify-center border border-gold/45 shadow-sm group-hover:border-gold transition-colors overflow-hidden p-0.5">
+                    <img src="./logo.PNG" alt="MK Infinites Logo" class="w-full h-full object-cover rounded-[9px]" onerror="this.onerror=null; this.src='https://placehold.co/120x80/0B192C/E8C87A?text=MK';">
                 </div>
                 <div class="hidden sm:flex flex-col leading-none">
                     <span class="font-sans text-sm font-bold tracking-[0.22em] text-navy uppercase">MK INFINITES</span>
@@ -375,7 +310,7 @@
                 </div>
             </button>
 
-            <!-- Sliding Pill Navigation Links -->
+            <!-- Desktop Sliding Pill Navigation -->
             <nav class="nav-pill-container hidden md:flex items-center bg-navy/5 p-1 rounded-full border border-navy/10" aria-label="Primary Navigation">
                 <div id="navActivePill"></div>
                 <button onclick="navigateTo('home')" data-nav="home" class="nav-link-btn is-active px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-wide text-navy/75 whitespace-nowrap">Home</button>
@@ -385,7 +320,7 @@
                 <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link-btn px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-wide text-navy/75 whitespace-nowrap">Contact</button>
             </nav>
 
-            <!-- Action Button -->
+            <!-- Header Inquire CTA -->
             <button onclick="openConsultModal('Enterprise Consultation')" class="btn-shimmer px-4 sm:px-5 py-2.5 rounded-full bg-navy text-alabaster text-xs font-semibold tracking-wider uppercase hover:bg-navy-light active:scale-95 transition-all shadow-md border border-gold/35 flex items-center gap-2 shrink-0">
                 <span>Inquire</span>
                 <svg class="w-3.5 h-3.5 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -394,83 +329,80 @@
             </button>
         </div>
 
-        <!-- Mobile Bottom-of-Header Pill Switcher -->
-        <div class="flex md:hidden items-center justify-center gap-1 px-3 pb-2.5 overflow-x-auto no-scrollbar">
+        <!-- Mobile Pill Switcher -->
+        <div class="flex md:hidden items-center justify-center gap-1.5 px-3 pb-2.5 overflow-x-auto no-scrollbar">
             <button onclick="navigateTo('home')" data-nav-m="home" class="nav-m-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-navy text-gold-light whitespace-nowrap">Home</button>
-            <button onclick="navigateTo('erp')" data-nav-m="erp" class="nav-m-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-navy/5 text-navy/75 whitespace-nowrap">ERP</button>
+            <button onclick="navigateTo('erp')" data-nav-m="erp" class="nav-m-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-navy/5 text-navy/75 whitespace-nowrap">ERP Suite</button>
             <button onclick="navigateTo('hosting')" data-nav-m="hosting" class="nav-m-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-navy/5 text-navy/75 whitespace-nowrap">Web &amp; Host</button>
             <button onclick="navigateTo('leadership')" data-nav-m="leadership" class="nav-m-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-navy/5 text-navy/75 whitespace-nowrap">Leadership</button>
             <button onclick="navigateTo('contact')" data-nav-m="contact" class="nav-m-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-navy/5 text-navy/75 whitespace-nowrap">Contact</button>
         </div>
     </header>
 
-    <!-- Cinematic Deep Navy & Brushed Gold Transition Curtain -->
-    <div id="pageCurtain" aria-hidden="true">
-        <div class="curtain-logo flex flex-col items-center gap-3">
-            <img src="7EB0B5BF-DF8C-4464-92A2-8271826D971E_2.PNG" alt="MK Infinites" class="w-28 sm:w-36 h-auto rounded-2xl border border-gold/50 shadow-2xl object-contain" onerror="this.onerror=null; this.src='https://placehold.co/240x150/0B192C/E8C87A?text=MK';">
-            <span class="font-sans text-[11px] font-semibold tracking-[0.28em] text-gold-light uppercase">MK Infinites</span>
-        </div>
-    </div>
-
+    <!-- Main Multi-View Container -->
     <main id="spaContainer" class="relative">
 
-        <!-- PAGE 1: HOME (OVERVIEW) -->
-        <section id="page-home" class="page-view active-page view-entered px-5 sm:px-8 relative overflow-hidden">
+        <!-- ========================================== -->
+        <!-- PAGE 1: HOME                               -->
+        <!-- ========================================== -->
+        <section id="page-home" class="page-view is-active is-visible relative overflow-hidden">
             <div class="hero-aura bg-gold/60 -top-16 left-1/4"></div>
             <div class="hero-aura bg-copper/40 top-32 right-1/6" style="animation-delay: -5s;"></div>
 
-            <div class="max-w-6xl mx-auto w-full relative z-10 py-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="max-w-7xl mx-auto w-full px-5 sm:px-8 py-10 lg:py-14 relative z-10 flex-1 flex items-center">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
                     <!-- Left Copy Column -->
                     <div class="lg:col-span-5 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-navy text-alabaster border border-gold/40 shadow-md mb-6">
-                            <img src="7EB0B5BF-DF8C-4464-92A2-8271826D971E_2.PNG" alt="MK Infinites" class="w-6 h-4 rounded object-cover border border-gold/30" onerror="this.onerror=null; this.src='https://placehold.co/60x40/0B192C/E8C87A?text=MK';">
-                            <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-gold-light">MK Technologies &bull; MK Infinites</span>
+                        <div class="stagger-item stagger-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-navy text-alabaster border border-gold/40 shadow-md mb-6">
+                            <img src="./logo.PNG" alt="MK Infinites" class="w-6 h-4 rounded object-cover border border-gold/30" onerror="this.onerror=null; this.src='https://placehold.co/60x40/0B192C/E8C87A?text=MK';">
+                            <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-gold-light">MK Technologies &bull; A Unit of MK Infinites</span>
                         </div>
 
-                        <h1 class="font-serif text-5xl sm:text-6xl xl:text-[4.5rem] leading-[1.03] tracking-tight text-navy mb-5">
+                        <h1 class="stagger-item stagger-2 font-serif text-5xl sm:text-6xl xl:text-[4.6rem] leading-[1.03] tracking-tight text-navy mb-5">
                             Precision Enterprise Software.<br>
                             <span class="italic text-gold">Built to Scale.</span>
                         </h1>
 
-                        <p class="font-sans text-sm sm:text-base text-navy/70 font-light leading-relaxed mb-7 max-w-lg mx-auto lg:mx-0">
-                            Engineering custom <strong class="font-medium text-navy">Enterprise ERPs</strong>, bespoke <strong class="font-medium text-navy">client websites</strong>, and <strong class="font-medium text-navy">managed cloud hosting</strong> built for speed, security, and effortless scale.
+                        <p class="stagger-item stagger-3 font-sans text-sm sm:text-base text-navy/70 font-light leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
+                            Engineering custom <strong class="font-medium text-navy">Enterprise ERPs</strong>, bespoke <strong class="font-medium text-navy">client websites</strong>, and <strong class="font-medium text-navy">managed Cloudflare hosting</strong> designed for speed, security, and effortless scale.
                         </p>
 
-                        <!-- Quick Pill Navigation to Jump Directly to Pages -->
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-8">
-                            <button onclick="navigateTo('erp')" class="btn-shimmer px-5 py-2.5 rounded-full bg-navy text-alabaster text-xs font-semibold tracking-wide hover:bg-navy-light transition-all shadow-md border border-gold/35">
+                        <!-- Dual CTAs -->
+                        <div class="stagger-item stagger-4 flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-9">
+                            <button onclick="navigateTo('erp')" class="btn-shimmer px-6 py-3 rounded-full bg-navy text-alabaster text-xs font-semibold tracking-wider uppercase hover:bg-navy-light transition-all shadow-lg border border-gold/35">
                                 Explore ERP Suite &rarr;
                             </button>
-                            <button onclick="navigateTo('hosting')" class="px-5 py-2.5 rounded-full bg-white text-navy text-xs font-semibold tracking-wide border border-navy/20 hover:border-gold transition-all">
-                                Web &amp; Hosting
-                            </button>
-                            <button onclick="navigateTo('leadership')" class="px-5 py-2.5 rounded-full bg-white text-navy text-xs font-semibold tracking-wide border border-navy/20 hover:border-gold transition-all">
-                                Leadership
+                            <button onclick="navigateTo('contact')" class="px-6 py-3 rounded-full bg-white text-navy text-xs font-semibold tracking-wider uppercase border border-navy/20 hover:border-gold transition-all shadow-sm">
+                                Start a Project
                             </button>
                         </div>
 
-                        <!-- Compact Metrics Row -->
-                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-navy/10 max-w-md mx-auto lg:mx-0">
+                        <!-- Animated KPI Strip -->
+                        <div class="stagger-item stagger-5 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-navy/10 max-w-lg mx-auto lg:mx-0">
                             <div>
                                 <div class="font-serif text-3xl text-navy">4+</div>
                                 <div class="text-[10px] font-semibold tracking-[0.12em] uppercase text-copper">Live ERPs</div>
                             </div>
                             <div>
                                 <div class="font-serif text-3xl text-navy">99.9%</div>
-                                <div class="text-[10px] font-semibold tracking-[0.12em] uppercase text-copper">Uptime</div>
+                                <div class="text-[10px] font-semibold tracking-[0.12em] uppercase text-copper">Cloud Uptime</div>
                             </div>
                             <div>
-                                <div class="font-serif text-3xl text-navy">500+</div>
-                                <div class="text-[10px] font-semibold tracking-[0.12em] uppercase text-copper">SKU Index</div>
+                                <div class="font-serif text-3xl text-navy">EN/TA</div>
+                                <div class="text-[10px] font-semibold tracking-[0.12em] uppercase text-copper">Bilingual Ops</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-3xl text-navy">24/7</div>
+                                <div class="text-[10px] font-semibold tracking-[0.12em] uppercase text-copper">Edge Hosted</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right 3D Interactive Dashboard Column -->
-                    <div class="lg:col-span-7 dashboard-stage">
-                        <div id="heroDashboard" class="dashboard-card rounded-[26px] bg-navy text-alabaster overflow-hidden border border-gold/30 p-1">
-                            <div class="bg-navy-dark/90 rounded-[22px] p-5 sm:p-7 border border-white/5">
+                    <!-- Right 3D Interactive Command Dashboard with Inline SVG Sparkline -->
+                    <div class="lg:col-span-7 dashboard-stage stagger-item stagger-3">
+                        <div id="heroDashboard" class="dashboard-card rounded-[28px] bg-navy text-alabaster overflow-hidden border border-gold/35 p-1">
+                            <div class="bg-navy-dark/95 rounded-[24px] p-5 sm:p-7 border border-white/5">
+                                <!-- Top Chrome Bar -->
                                 <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
                                     <div class="flex items-center gap-2">
                                         <span class="w-2.5 h-2.5 rounded-full bg-copper"></span>
@@ -479,10 +411,11 @@
                                         <span class="ml-2 text-[10px] font-mono text-alabaster/50 tracking-wider">mk-technologies://command-center</span>
                                     </div>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold uppercase">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Optimal
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> All Systems Optimal
                                     </span>
                                 </div>
 
+                                <!-- Interactive Module Switcher -->
                                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                                     <h3 class="text-xs font-semibold text-alabaster tracking-wide uppercase">Live Module Preview</h3>
                                     <div class="flex gap-1.5">
@@ -491,9 +424,31 @@
                                         <button onclick="switchHeroTab('hosting')" class="hero-tab-btn px-3 py-1 rounded-lg text-[10px] font-semibold bg-white/5 text-alabaster/70 hover:bg-white/10 transition-all" data-tab="hosting">Hosting</button>
                                     </div>
                                 </div>
-                                <div id="heroTabContent" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
-                                <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-alabaster/55">
-                                    <span>WhatsApp JPG Receipts: <strong class="text-alabaster">Active</strong></span>
+
+                                <div id="heroTabContent" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5"></div>
+
+                                <!-- Inline SVG Performance Sparkline Graphic -->
+                                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[10px] uppercase tracking-widest text-alabaster/50">Real-Time Throughput (Cloudflare Edge + Firebase RTDB)</span>
+                                        <span class="text-[10px] font-mono text-gold-light">&lt;68ms avg</span>
+                                    </div>
+                                    <svg viewBox="0 0 420 68" class="w-full h-14 overflow-visible" fill="none" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#C5A059" stop-opacity="0.35"/>
+                                                <stop offset="100%" stop-color="#C5A059" stop-opacity="0"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M0 54 C 40 48, 70 28, 110 34 C 150 40, 185 16, 225 22 C 265 28, 305 12, 350 18 C 380 22, 400 10, 420 8 L 420 68 L 0 68 Z" fill="url(#sparkFill)"/>
+                                        <path d="M0 54 C 40 48, 70 28, 110 34 C 150 40, 185 16, 225 22 C 265 28, 305 12, 350 18 C 380 22, 400 10, 420 8" stroke="#E8C87A" stroke-width="2" stroke-linecap="round"/>
+                                        <circle cx="225" cy="22" r="3.5" fill="#E8C87A" class="animate-pulse"/>
+                                        <circle cx="420" cy="8" r="4" fill="#34D399"/>
+                                    </svg>
+                                </div>
+
+                                <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-alabaster/55">
+                                    <span>Role Badges: <strong class="text-alabaster">Admin &bull; Floor &bull; QC &bull; Accounts</strong></span>
                                     <span>Office: <strong class="text-gold-light">+91 98805 11174</strong></span>
                                 </div>
                             </div>
@@ -503,10 +458,12 @@
             </div>
         </section>
 
-        <!-- PAGE 2: ERP SUITE -->
-        <section id="page-erp" class="page-view px-5 sm:px-8">
-            <div class="max-w-7xl mx-auto w-full py-6">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <!-- ========================================== -->
+        <!-- PAGE 2: ERP SUITE                          -->
+        <!-- ========================================== -->
+        <section id="page-erp" class="page-view">
+            <div class="max-w-7xl mx-auto w-full px-5 sm:px-8 py-10 flex-1">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 stagger-item stagger-1">
                     <div>
                         <span class="text-xs font-semibold tracking-[0.2em] uppercase text-copper">Production Deployments</span>
                         <h2 class="font-serif text-4xl sm:text-5xl text-navy mt-1">Active ERP Suite</h2>
@@ -516,154 +473,246 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="erpGrid"></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 stagger-item stagger-2" id="erpGrid"></div>
             </div>
         </section>
 
-        <!-- PAGE 3: WEB & HOSTING -->
-        <section id="page-hosting" class="page-view px-5 sm:px-8 bg-navy text-alabaster">
-            <div class="max-w-7xl mx-auto w-full py-6">
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <!-- ========================================== -->
+        <!-- PAGE 3: WEB & HOSTING                      -->
+        <!-- ========================================== -->
+        <section id="page-hosting" class="page-view bg-navy text-alabaster">
+            <div class="max-w-7xl mx-auto w-full px-5 sm:px-8 py-10 flex-1">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 stagger-item stagger-1">
                     <div>
                         <span class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-light">Web Design &amp; Managed Cloud Hosting</span>
                         <h2 class="font-serif text-4xl sm:text-5xl text-alabaster mt-1 leading-tight">
                             From wireframe to <span class="italic text-gold-light">global edge launch.</span>
                         </h2>
                     </div>
-                    <button onclick="openConsultModal('Website Design & Managed Hosting')" class="btn-shimmer self-start lg:self-auto px-6 py-3 rounded-full bg-gold text-navy text-xs font-semibold tracking-wider uppercase hover:bg-gold-light transition-all">
+                    <button onclick="openConsultModal('Website Design & Managed Hosting')" class="btn-shimmer self-start lg:self-auto px-6 py-3 rounded-full bg-gold text-navy text-xs font-semibold tracking-wider uppercase hover:bg-gold-light transition-all shadow-lg">
                         Host With Us
                     </button>
                 </div>
 
-                <!-- 4 Compact Tier Cards -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                    <div class="rounded-2xl bg-navy-light/70 p-5 border border-white/10 hover:border-gold/50 transition-colors">
-                        <div class="text-[10px] font-mono text-gold-light mb-2">01 / DESIGN</div>
-                        <h3 class="font-serif text-2xl text-alabaster mb-1.5">Bespoke UI/UX</h3>
-                        <p class="text-xs text-alabaster/65 font-light leading-relaxed">Tailored visual systems, typography hierarchy, and mobile-first editorial layouts.</p>
+                <!-- Visual Network + Uptime Ring Row -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 stagger-item stagger-2">
+                    <!-- Custom Inline SVG Global Edge Network Graphic -->
+                    <div class="lg:col-span-8 rounded-[26px] bg-navy-dark/90 border border-gold/30 p-6 relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-light">Edge Topology</div>
+                                <h3 class="font-serif text-2xl text-alabaster">Cloudflare Global Edge &amp; DNS Network</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold uppercase tracking-wider">SSL Secured</span>
+                        </div>
+                        <svg viewBox="0 0 600 180" class="w-full h-40 sm:h-44" fill="none" aria-label="Global edge network diagram">
+                            <!-- Grid lines -->
+                            <path d="M0 45 H600 M0 90 H600 M0 135 H600 M150 0 V180 M300 0 V180 M450 0 V180" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                            <!-- Animated data pulse links -->
+                            <path d="M110 110 Q 200 35 300 90" stroke="#C5A059" stroke-width="1.8" class="data-pulse-line"/>
+                            <path d="M300 90 Q 400 30 490 85" stroke="#E8C87A" stroke-width="1.8" class="data-pulse-line"/>
+                            <path d="M300 90 Q 380 155 470 140" stroke="#D48C54" stroke-width="1.8" class="data-pulse-line"/>
+                            <path d="M110 110 Q 210 160 300 90" stroke="#D48C54" stroke-width="1.4" class="data-pulse-line"/>
+                            <!-- Nodes -->
+                            <g>
+                                <circle cx="110" cy="110" r="14" fill="rgba(197,160,89,0.16)" stroke="#C5A059" stroke-width="1.5"/>
+                                <circle cx="110" cy="110" r="4.5" fill="#E8C87A"/>
+                                <text x="110" y="142" text-anchor="middle" fill="rgba(248,246,241,0.75)" font-size="10" font-family="Plus Jakarta Sans">Salem Hub</text>
+                            </g>
+                            <g>
+                                <circle cx="300" cy="90" r="22" fill="rgba(197,160,89,0.22)" stroke="#E8C87A" stroke-width="2"/>
+                                <circle cx="300" cy="90" r="7" fill="#E8C87A" class="animate-pulse"/>
+                                <text x="300" y="128" text-anchor="middle" fill="#E8C87A" font-size="11" font-weight="600" font-family="Plus Jakarta Sans">Cloudflare Edge</text>
+                            </g>
+                            <g>
+                                <circle cx="490" cy="85" r="14" fill="rgba(52,211,153,0.14)" stroke="#34D399" stroke-width="1.5"/>
+                                <circle cx="490" cy="85" r="4.5" fill="#34D399"/>
+                                <text x="490" y="116" text-anchor="middle" fill="rgba(248,246,241,0.75)" font-size="10" font-family="Plus Jakarta Sans">Global Clients</text>
+                            </g>
+                            <g>
+                                <circle cx="470" cy="140" r="12" fill="rgba(212,140,84,0.18)" stroke="#D48C54" stroke-width="1.5"/>
+                                <circle cx="470" cy="140" r="4" fill="#D48C54"/>
+                                <text x="470" y="166" text-anchor="middle" fill="rgba(248,246,241,0.65)" font-size="9.5" font-family="Plus Jakarta Sans">Daily Backups</text>
+                            </g>
+                        </svg>
                     </div>
-                    <div class="rounded-2xl bg-navy-light/70 p-5 border border-white/10 hover:border-gold/50 transition-colors">
-                        <div class="text-[10px] font-mono text-gold-light mb-2">02 / BUILD</div>
-                        <h3 class="font-serif text-2xl text-alabaster mb-1.5">Edge Engineering</h3>
-                        <p class="text-xs text-alabaster/65 font-light leading-relaxed">Clean, 60fps codebases powered by Cloudflare Workers &amp; Firebase RTDB.</p>
-                    </div>
-                    <div class="rounded-2xl bg-navy-light/70 p-5 border border-white/10 hover:border-gold/50 transition-colors">
-                        <div class="text-[10px] font-mono text-gold-light mb-2">03 / DEPLOY</div>
-                        <h3 class="font-serif text-2xl text-alabaster mb-1.5">SSL &amp; DNS Routing</h3>
-                        <p class="text-xs text-alabaster/65 font-light leading-relaxed">Custom domain configuration, automatic HTTPS/SSL, and global CDN speed.</p>
-                    </div>
-                    <div class="rounded-2xl bg-navy-light/70 p-5 border border-white/10 hover:border-gold/50 transition-colors">
-                        <div class="text-[10px] font-mono text-gold-light mb-2">04 / PROTECT</div>
-                        <h3 class="font-serif text-2xl text-alabaster mb-1.5">SLA Maintenance</h3>
-                        <p class="text-xs text-alabaster/65 font-light leading-relaxed">Continuous uptime monitoring, automated daily backups, and priority updates.</p>
+
+                    <!-- 99.9% Uptime Ring Telemetry Card -->
+                    <div class="lg:col-span-4 rounded-[26px] bg-navy-dark/90 border border-gold/30 p-6 flex flex-col items-center justify-center text-center">
+                        <div class="relative w-32 h-32 mb-4">
+                            <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                                <circle cx="50" cy="50" r="45" stroke="rgba(255,255,255,0.08)" stroke-width="8" fill="none"/>
+                                <circle cx="50" cy="50" r="45" stroke="#E8C87A" stroke-width="8" stroke-linecap="round" fill="none" class="uptime-ring-progress"/>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="font-serif text-3xl text-gold-light leading-none">99.9%</span>
+                                <span class="text-[9px] uppercase tracking-widest text-alabaster/50 mt-1">Uptime</span>
+                            </div>
+                        </div>
+                        <h4 class="font-serif text-2xl text-alabaster">SLA Monitored</h4>
+                        <p class="text-xs text-alabaster/60 font-light mt-1.5 max-w-[220px]">Automated SSL, DNS routing, performance tuning, and ongoing AMC support.</p>
                     </div>
                 </div>
 
-                <!-- Automated Uptime Telemetry Visualizer -->
-                <div class="rounded-[24px] bg-navy-dark/90 p-6 border border-gold/30">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                        <div>
-                            <div class="text-[10px] uppercase tracking-widest text-gold-light font-semibold">Live Infrastructure Telemetry</div>
-                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster mt-0.5">99.9% Global Availability &bull; Sub-80ms Edge Response</h3>
-                        </div>
-                        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold uppercase tracking-wider">All Regions Online</span>
+                <!-- 6 Core Capabilities Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger-item stagger-3">
+                    <div class="rounded-2xl bg-navy-light/70 p-5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="text-[10px] font-mono text-gold-light mb-2">01 / DESIGN</div>
+                        <h3 class="font-serif text-2xl text-alabaster mb-1.5">Custom Website Design</h3>
+                        <p class="text-xs text-alabaster/65 font-light leading-relaxed">Editorial luxury layouts tailored to your brand identity and audience.</p>
                     </div>
-                    <div id="uptimeBars" class="flex items-end gap-1.5 h-16 w-full overflow-hidden"></div>
-                    <div class="flex items-center justify-between text-[10px] uppercase tracking-widest text-alabaster/45 mt-3">
-                        <span>30 Days Ago</span>
-                        <span>Automated SSL &bull; Cloudflare Edge &bull; Backups Verified</span>
-                        <span>Today</span>
+                    <div class="rounded-2xl bg-navy-light/70 p-5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="text-[10px] font-mono text-gold-light mb-2">02 / UI/UX</div>
+                        <h3 class="font-serif text-2xl text-alabaster mb-1.5">Responsive UI/UX Engineering</h3>
+                        <p class="text-xs text-alabaster/65 font-light leading-relaxed">Fluid desktop, iPad, and mobile experiences engineered for 60fps clarity.</p>
+                    </div>
+                    <div class="rounded-2xl bg-navy-light/70 p-5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="text-[10px] font-mono text-gold-light mb-2">03 / EDGE</div>
+                        <h3 class="font-serif text-2xl text-alabaster mb-1.5">Cloudflare Edge Deployment</h3>
+                        <p class="text-xs text-alabaster/65 font-light leading-relaxed">Instant global delivery powered by Cloudflare Workers and Pages.</p>
+                    </div>
+                    <div class="rounded-2xl bg-navy-light/70 p-5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="text-[10px] font-mono text-gold-light mb-2">04 / SECURITY</div>
+                        <h3 class="font-serif text-2xl text-alabaster mb-1.5">SSL &amp; DNS Management</h3>
+                        <p class="text-xs text-alabaster/65 font-light leading-relaxed">Auto-renewed HTTPS certificates and clean Workspace-safe DNS routing.</p>
+                    </div>
+                    <div class="rounded-2xl bg-navy-light/70 p-5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="text-[10px] font-mono text-gold-light mb-2">05 / SPEED</div>
+                        <h3 class="font-serif text-2xl text-alabaster mb-1.5">Performance Optimization</h3>
+                        <p class="text-xs text-alabaster/65 font-light leading-relaxed">Sub-80ms response architecture, asset compression, and SEO structure.</p>
+                    </div>
+                    <div class="rounded-2xl bg-navy-light/70 p-5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="text-[10px] font-mono text-gold-light mb-2">06 / SUPPORT</div>
+                        <h3 class="font-serif text-2xl text-alabaster mb-1.5">Ongoing AMC Support</h3>
+                        <p class="text-xs text-alabaster/65 font-light leading-relaxed">Proactive monitoring, backups, and rapid content or feature updates.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- PAGE 4: LEADERSHIP -->
-        <section id="page-leadership" class="page-view px-5 sm:px-8">
-            <div class="max-w-6xl mx-auto w-full py-6">
-                <div class="text-center max-w-2xl mx-auto mb-8">
-                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-copper">Executive Leadership</span>
-                    <h2 class="font-serif text-4xl sm:text-5xl text-navy mt-1">Guided by Vision &amp; Execution</h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- ========================================== -->
+        <!-- PAGE 4: LEADERSHIP                         -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch stagger-item stagger-2">
                     <!-- Muralikrishnan P -->
-                    <div class="spotlight-card group rounded-[28px] bg-white p-6 border border-navy/10 flex flex-col items-center text-center">
-                        <div class="w-full h-[320px] sm:h-[380px] rounded-[22px] overflow-hidden border-2 border-gold/50 shadow-lg mb-5 bg-navy">
-                            <img src="0EAB14FE-3ED7-4413-A44B-34C4440669CB.jpg" alt="Muralikrishnan P — Founder & CEO" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x700/0B192C/E8C87A?text=Muralikrishnan+P';">
+                    <div class="spotlight-card group rounded-[28px] bg-white p-6 sm:p-7 border border-navy/10 flex flex-col h-full items-center text-center">
+                        <div class="w-full h-[340px] sm:h-[400px] rounded-[22px] overflow-hidden border-2 border-gold/55 shadow-lg mb-6 bg-navy shrink-0">
+                            <img src="./murali.PNG" alt="Muralikrishnan P — Founder & CEO" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x700/0B192C/E8C87A?text=Muralikrishnan+P';">
                         </div>
-                        <span class="px-3.5 py-1 rounded-full bg-navy text-gold-light text-[10px] font-semibold tracking-[0.16em] uppercase border border-gold/40 mb-2">Founder &amp; CEO</span>
-                        <h3 class="font-serif text-3xl text-navy mb-2">Muralikrishnan P</h3>
-                        <p class="text-xs sm:text-sm text-navy/70 font-light leading-relaxed max-w-md">
-                            Leading enterprise ERP architecture, bespoke web platforms, and cloud hosting strategy across MK Infinites, MK Technologies, and MK Developers.
+                        <span class="px-3.5 py-1 rounded-full bg-navy text-gold-light text-[10px] font-semibold tracking-[0.16em] uppercase border border-gold/40 mb-3">Founder &amp; CEO</span>
+                        <h3 class="font-serif text-navy mb-3 whitespace-nowrap" style="font-size: clamp(1.85rem, 2.5vw, 2.35rem); line-height: 1.15;">Muralikrishnan P</h3>
+                        <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-gold/15 text-navy text-[10px] sm:text-[11px] font-medium border border-gold/35">B.Tech IT &middot; PSG College of Technology, Coimbatore</span>
+                            <span class="px-3 py-1 rounded-full bg-navy/5 text-navy/85 text-[10px] sm:text-[11px] font-medium border border-navy/10">Software Professional</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-navy/70 font-light leading-relaxed max-w-md mt-auto">
+                            Software professional and B.Tech IT alumnus of PSG College of Technology, Coimbatore. Leads enterprise architecture, custom ERP development, cloud workflows, and strategic growth across MK Infinites and MK Technologies.
                         </p>
                     </div>
 
                     <!-- Kavitha S R -->
-                    <div class="spotlight-card group rounded-[28px] bg-white p-6 border border-navy/10 flex flex-col items-center text-center">
-                        <div class="w-full h-[320px] sm:h-[380px] rounded-[22px] overflow-hidden border-2 border-gold/50 shadow-lg mb-5 bg-navy">
-                            <img src="Gemini_Generated_Image_6bc6f973327d4ac5.png" alt="Kavitha S R — Co-Founder & Managing Director" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x700/0B192C/E8C87A?text=Kavitha+S+R';">
+                    <div class="spotlight-card group rounded-[28px] bg-white p-6 sm:p-7 border border-navy/10 flex flex-col h-full items-center text-center">
+                        <div class="w-full h-[340px] sm:h-[400px] rounded-[22px] overflow-hidden border-2 border-gold/55 shadow-lg mb-6 bg-navy shrink-0">
+                            <img src="./kavitha.png" alt="Kavitha S R — Co-Founder & Managing Director" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x700/0B192C/E8C87A?text=Kavitha+S+R';">
                         </div>
-                        <span class="px-3.5 py-1 rounded-full bg-navy text-gold-light text-[10px] font-semibold tracking-[0.16em] uppercase border border-gold/40 mb-2">Co-Founder &amp; Managing Director</span>
-                        <h3 class="font-serif text-3xl text-navy mb-2">Kavitha S R</h3>
-                        <p class="text-xs sm:text-sm text-navy/70 font-light leading-relaxed max-w-md">
-                            Driving operational excellence, client delivery governance, and long-term enterprise partnerships across all deployments.
+                        <span class="px-3.5 py-1 rounded-full bg-navy text-gold-light text-[10px] font-semibold tracking-[0.16em] uppercase border border-gold/40 mb-3">Co-Founder &amp; Managing Director</span>
+                        <h3 class="font-serif text-navy mb-3 whitespace-nowrap" style="font-size: clamp(1.85rem, 2.5vw, 2.35rem); line-height: 1.15;">Kavitha S R</h3>
+                        <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-gold/15 text-navy text-[10px] sm:text-[11px] font-medium border border-gold/35">B.Tech IT &middot; B.Ed &middot; PSG College of Technology, Coimbatore</span>
+                            <span class="px-3 py-1 rounded-full bg-navy/5 text-navy/85 text-[10px] sm:text-[11px] font-medium border border-navy/10">Software Professional &amp; Professional Trainer</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-navy/70 font-light leading-relaxed max-w-md mt-auto">
+                            Software professional, educator, and professional trainer holding a B.Tech IT from PSG College of Technology, Coimbatore and a B.Ed. Directs operations, client delivery, and technical training programs across MK Infinites.
                         </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- PAGE 5: CONTACT -->
-        <section id="page-contact" class="page-view px-5 sm:px-8 bg-navy text-alabaster">
-            <div class="max-w-6xl mx-auto w-full py-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <div class="lg:col-span-6">
-                        <div class="flex items-center gap-4 mb-6">
-                            <img src="7EB0B5BF-DF8C-4464-92A2-8271826D971E_2.PNG" alt="MK Infinites Logo" class="h-14 w-auto rounded-xl border border-gold/45 shadow-lg object-contain bg-navy-dark" onerror="this.onerror=null; this.src='https://placehold.co/160x90/0B192C/E8C87A?text=MK+INFINITES';">
+        <!-- ========================================== -->
+        <!-- PAGE 5: CONTACT                            -->
+        <!-- ========================================== -->
+        <section id="page-contact" class="page-view bg-navy text-alabaster">
+            <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 py-10 flex-1">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Left Office & Map-Pin Card -->
+                    <div class="lg:col-span-5 stagger-item stagger-1 space-y-6">
+                        <div>
+                            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-light">Direct Consultation Desk</span>
+                            <h2 class="font-serif text-4xl sm:text-5xl text-alabaster leading-tight mt-2">
+                                Let's build something<br><span class="italic text-gold-light">extraordinary.</span>
+                            </h2>
+                        </div>
+
+                        <div class="rounded-[24px] bg-navy-light/60 border border-gold/30 p-6 space-y-4">
+                            <div class="pb-4 border-b border-white/10 flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-light mb-1">Official Office Phone</div>
+                                    <div class="text-xl sm:text-2xl font-semibold text-alabaster tracking-wide">+91 98805 11174</div>
+                                </div>
+                                <button onclick="copyPhone('+91 98805 11174')" class="px-4 py-2 rounded-full bg-gold text-navy text-xs font-semibold hover:bg-gold-light transition-colors shrink-0">
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="pb-4 border-b border-white/10">
+                                <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-light mb-1">Headquarters</div>
+                                <div class="text-base text-alabaster/90">Salem, Tamil Nadu, India</div>
+                            </div>
                             <div>
-                                <div class="font-sans text-base font-bold tracking-[0.24em] text-gold-light uppercase">MK INFINITES</div>
-                                <div class="font-sans text-[11px] tracking-[0.16em] text-alabaster/55 uppercase">www.mkinfinites.com</div>
+                                <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-light mb-1">Web Portal</div>
+                                <div class="text-base text-alabaster/90">www.mkinfinites.com</div>
                             </div>
                         </div>
-                        <h2 class="font-serif text-4xl sm:text-5xl text-alabaster leading-tight mb-5">
-                            Let's build something<br><span class="italic text-gold-light">extraordinary together.</span>
-                        </h2>
-                        <p class="text-sm text-alabaster/65 font-light leading-relaxed max-w-md mb-8">
-                            Custom Enterprise ERPs, editorial client websites, and managed cloud hosting engineered in Salem, Tamil Nadu.
-                        </p>
 
-                        <div class="flex flex-wrap gap-3">
-                            <button onclick="openConsultModal('New Enterprise Project')" class="btn-shimmer px-7 py-3.5 rounded-full bg-gold text-navy text-xs font-semibold tracking-wider uppercase hover:bg-gold-light transition-all shadow-lg">
-                                Open Inquiry Form
-                            </button>
-                            <button onclick="copyPhone('+91 98805 11174')" class="px-6 py-3.5 rounded-full bg-white/5 text-alabaster text-xs font-semibold border border-white/20 hover:border-gold transition-all flex items-center gap-2">
-                                <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                                </svg>
-                                <span>Copy +91 98805 11174</span>
-                            </button>
+                        <!-- Subtle Inline SVG Map-Pin Grid Graphic -->
+                        <div class="rounded-[22px] bg-navy-dark/80 border border-white/10 p-4 overflow-hidden">
+                            <svg viewBox="0 0 360 96" class="w-full h-24" fill="none" aria-hidden="true">
+                                <path d="M0 24 H360 M0 48 H360 M0 72 H360 M60 0 V96 M120 0 V96 M180 0 V96 M240 0 V96 M300 0 V96" stroke="rgba(255,255,255,0.06)"/>
+                                <circle cx="180" cy="48" r="24" fill="rgba(197,160,89,0.14)" stroke="#C5A059" stroke-width="1"/>
+                                <circle cx="180" cy="48" r="6" fill="#E8C87A" class="animate-pulse"/>
+                                <text x="180" y="86" text-anchor="middle" fill="rgba(232,200,122,0.85)" font-size="10" font-family="Plus Jakarta Sans">11.6643° N, 78.1460° E &bull; Salem, TN</text>
+                            </svg>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-6 rounded-[28px] bg-navy-light/60 border border-gold/30 p-6 sm:p-8 space-y-5">
-                        <div class="pb-4 border-b border-white/10">
-                            <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-light mb-1">Official Office Phone &amp; WhatsApp</div>
-                            <div class="text-2xl font-semibold text-alabaster tracking-wide">+91 98805 11174</div>
-                        </div>
-                        <div class="pb-4 border-b border-white/10">
-                            <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-light mb-1">Location</div>
-                            <div class="text-base text-alabaster/90">Salem, Tamil Nadu, India</div>
-                        </div>
-                        <div class="pb-4 border-b border-white/10">
-                            <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-light mb-1">Web Portal</div>
-                            <div class="text-base text-alabaster/90">www.mkinfinites.com</div>
-                        </div>
-                        <div class="pt-1 flex flex-col gap-1">
-                            <p class="text-[11px] font-medium tracking-[0.12em] uppercase text-gold-light/90">
-                                Designed and developed by MK Developers, A unit of MK Infinites
+                    <!-- Right Interactive Inquiry Form -->
+                    <div class="lg:col-span-7 stagger-item stagger-2">
+                        <div class="rounded-[28px] bg-alabaster text-navy p-6 sm:p-9 border border-gold/45 shadow-2xl">
+                            <h3 class="font-serif text-3xl text-navy mb-1">Start a Project Inquiry</h3>
+                            <p class="text-xs sm:text-sm text-navy/65 font-light mb-6">
+                                Submit your project scope below to receive a prepared consultation brief copied directly to your clipboard for our official desk (+91 98805 11174).
                             </p>
-                            <span class="text-[11px] text-alabaster/45">&copy; <span id="currentYear"></span> MK Infinites. All rights reserved.</span>
+                            <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-navy/70 mb-1.5">Your Name</label>
+                                        <input id="cName" type="text" required placeholder="e.g., Arjun Kumar" class="w-full px-4 py-3 rounded-xl bg-white border border-navy/15 text-sm text-navy focus:outline-none focus:border-gold transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-navy/70 mb-1.5">Business Name</label>
+                                        <input id="cBiz" type="text" required placeholder="e.g., Apex Enterprises" class="w-full px-4 py-3 rounded-xl bg-white border border-navy/15 text-sm text-navy focus:outline-none focus:border-gold transition-colors">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-navy/70 mb-1.5">Service Needed</label>
+                                    <select id="cService" class="w-full px-4 py-3 rounded-xl bg-white border border-navy/15 text-sm text-navy focus:outline-none focus:border-gold transition-colors">
+                                        <option>Custom Enterprise ERP</option>
+                                        <option>Website Design &amp; Managed Hosting</option>
+                                        <option>Automotive / Workshop ERP</option>
+                                        <option>Hall / Venue Booking ERP</option>
+                                        <option>Manufacturing / Retail ERP</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-navy/70 mb-1.5">Message</label>
+                                    <textarea id="cMessage" rows="4" required placeholder="Share your goals, timeline, or current workflow challenges..." class="w-full px-4 py-3 rounded-xl bg-white border border-navy/15 text-sm text-navy focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="btn-shimmer w-full py-3.5 rounded-full bg-navy text-alabaster text-xs font-semibold tracking-wider uppercase hover:bg-navy-light transition-all border border-gold/35 shadow-md">
+                                    Submit &amp; Copy Consultation Brief
+                                </button>
+                            </form>
+                            <div id="contactConfirm" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs leading-relaxed">
+                                <strong>Brief copied successfully!</strong> Reach our official desk anytime at <strong>+91 98805 11174</strong> with your copied brief.
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -672,8 +721,27 @@
 
     </main>
 
+    <!-- Compact Refined Footer (Persistent Across Views) -->
+    <footer class="bg-navy-dark text-alabaster border-t border-gold/25 px-5 sm:px-8 py-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <div class="flex items-center gap-3">
+                <img src="./logo.PNG" alt="MK Infinites" class="h-9 w-14 rounded-lg object-cover border border-gold/40 bg-navy" onerror="this.onerror=null; this.src='https://placehold.co/100x64/0B192C/E8C87A?text=MK';">
+                <div>
+                    <div class="text-xs font-bold tracking-[0.2em] text-gold-light uppercase">MK Infinites</div>
+                    <div class="text-[11px] text-alabaster/55">www.mkinfinites.com &bull; +91 98805 11174 &bull; Salem, Tamil Nadu</div>
+                </div>
+            </div>
+            <div class="flex flex-col items-center md:items-end gap-0.5">
+                <p class="text-[11px] font-medium tracking-[0.1em] uppercase text-gold-light/90">
+                    Designed and developed by MK Developers, A unit of MK Infinites
+                </p>
+                <span class="text-[10px] text-alabaster/45">&copy; <span id="currentYear"></span> MK Infinites. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
     <!-- ERP Case Study Modal -->
-    <div id="erpModal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 sm:p-6 bg-navy-dark/75 backdrop-blur-sm" onclick="if(event.target === this) closeErpModal()">
+    <div id="erpModal" class="fixed inset-0 z-[90] modal-backdrop flex items-center justify-center p-4 sm:p-6 bg-navy-dark/75 backdrop-blur-sm" onclick="if(event.target === this) closeErpModal()">
         <div class="modal-panel w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-alabaster border border-gold/45 shadow-2xl p-6 sm:p-10 relative">
             <button onclick="closeErpModal()" aria-label="Close modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-navy/5 hover:bg-navy hover:text-alabaster flex items-center justify-center transition-colors">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -683,7 +751,7 @@
             <span id="modalCategory" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-copper"></span>
             <h3 id="modalTitle" class="font-serif text-3xl sm:text-4xl text-navy mt-2 pr-8"></h3>
             <p id="modalSummary" class="text-sm sm:text-base text-navy/75 font-light leading-relaxed mt-4"></p>
-            <div class="mt-8">
+            <div class="mt-7">
                 <h4 class="text-xs font-semibold tracking-[0.16em] uppercase text-navy mb-4">Key Capabilities &amp; Architecture</h4>
                 <ul id="modalFeatures" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-navy/85"></ul>
             </div>
@@ -696,8 +764,8 @@
         </div>
     </div>
 
-    <!-- Click-to-Copy Consultation Modal -->
-    <div id="consultModal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 sm:p-6 bg-navy-dark/75 backdrop-blur-sm" onclick="if(event.target === this) closeConsultModal()">
+    <!-- Global Quick Inquiry Modal -->
+    <div id="consultModal" class="fixed inset-0 z-[90] modal-backdrop flex items-center justify-center p-4 sm:p-6 bg-navy-dark/75 backdrop-blur-sm" onclick="if(event.target === this) closeConsultModal()">
         <div class="modal-panel w-full max-w-lg rounded-[28px] bg-alabaster border border-gold/45 shadow-2xl p-6 sm:p-8 relative">
             <button onclick="closeConsultModal()" aria-label="Close modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-navy/5 hover:bg-navy hover:text-alabaster flex items-center justify-center transition-colors">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -706,10 +774,7 @@
             </button>
             <span class="text-[11px] font-semibold tracking-[0.18em] uppercase text-copper">Official Consultation Desk</span>
             <h3 class="font-serif text-3xl text-navy mt-1">Connect With MK Technologies</h3>
-            <p class="text-xs sm:text-sm text-navy/70 font-light mt-2">
-                Reach us directly at our official office number below, or copy a prepared inquiry brief for our engineering desk.
-            </p>
-            <div class="mt-5 p-4 rounded-2xl bg-navy text-alabaster flex items-center justify-between gap-3 border border-gold/35">
+            <div class="mt-4 p-4 rounded-2xl bg-navy text-alabaster flex items-center justify-between gap-3 border border-gold/35">
                 <div>
                     <div class="text-[10px] uppercase tracking-widest text-gold-light">Official Office Phone</div>
                     <div class="text-lg font-semibold tracking-wide mt-0.5">+91 98805 11174</div>
@@ -719,18 +784,9 @@
                 </button>
             </div>
             <form onsubmit="handleCopyBrief(event)" class="mt-5 space-y-3.5">
-                <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-navy/70 mb-1">Your Name / Organization</label>
-                    <input id="inqName" type="text" required placeholder="e.g., Arjun — Apex Enterprises" class="w-full px-4 py-2.5 rounded-xl bg-white border border-navy/15 text-sm text-navy focus:outline-none focus:border-gold transition-colors">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-navy/70 mb-1">Project Focus</label>
-                    <input id="inqTopic" type="text" class="w-full px-4 py-2.5 rounded-xl bg-white border border-navy/15 text-sm text-navy focus:outline-none focus:border-gold transition-colors">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-navy/70 mb-1">Requirements</label>
-                    <textarea id="inqNotes" rows="3" placeholder="Tell us about your ERP, website design, or managed hosting needs..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-navy/15 text-sm text-navy focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
-                </div>
+                <input id="inqName" type="text" required placeholder="Your Name / Organization" class="w-full px-4 py-2.5 rounded-xl bg-white border border-navy/15 text-sm text-navy focus:outline-none focus:border-gold transition-colors">
+                <input id="inqTopic" type="text" class="w-full px-4 py-2.5 rounded-xl bg-white border border-navy/15 text-sm text-navy focus:outline-none focus:border-gold transition-colors">
+                <textarea id="inqNotes" rows="3" placeholder="Briefly describe your ERP, web design, or hosting requirements..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-navy/15 text-sm text-navy focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
                 <button type="submit" class="btn-shimmer w-full py-3.5 rounded-full bg-navy text-alabaster text-xs font-semibold tracking-wider uppercase hover:bg-navy-light transition-all border border-gold/30 shadow-md">
                     Copy Pre-Filled Inquiry Brief
                 </button>
@@ -739,24 +795,23 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-5 py-3 rounded-full bg-navy text-alabaster text-xs font-medium tracking-wide border border-gold/55 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-full bg-navy text-alabaster text-xs font-medium tracking-wide border border-gold/55 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
         Copied to clipboard
     </div>
 
     <script>
-        // Preloader exit after 1.1s
+        // Preloader fade-out
         window.addEventListener('load', () => {
             setTimeout(() => {
                 const preloader = document.getElementById('preloader');
-                if (preloader) preloader.classList.add('preloader-exit');
+                if (preloader) preloader.classList.add('preloader-done');
                 updateNavPill('home');
-            }, 1100);
+            }, 950);
         });
 
-        // Year
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // Multi-View SPA Navigation with Cinematic Curtain Sweep
+        // Deterministic Apple-Class Multi-View Transition Engine
         let currentPage = 'home';
         let isTransitioning = false;
 
@@ -771,8 +826,8 @@
                 btn.classList.toggle('is-active', btn.dataset.nav === pageKey);
             });
             document.querySelectorAll('.nav-m-btn').forEach(btn => {
-                const isAct = btn.dataset.navM === pageKey;
-                btn.className = isAct
+                const act = btn.dataset.navM === pageKey;
+                btn.className = act
                     ? 'nav-m-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-navy text-gold-light whitespace-nowrap'
                     : 'nav-m-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-navy/5 text-navy/75 whitespace-nowrap';
             });
@@ -780,41 +835,50 @@
 
         function navigateTo(pageKey) {
             if (pageKey === currentPage || isTransitioning) return;
-            const nextView = document.getElementById(`page-${pageKey}`);
             const prevView = document.getElementById(`page-${currentPage}`);
-            const curtain = document.getElementById('pageCurtain');
-            if (!nextView || !prevView || !curtain) return;
+            const nextView = document.getElementById(`page-${pageKey}`);
+            const progress = document.getElementById('navProgress');
+            if (!prevView || !nextView) return;
 
             isTransitioning = true;
-            curtain.classList.remove('exiting');
-            curtain.classList.add('entering');
+            updateNavPill(pageKey);
+
+            // Start hairline top gold progress sweep
+            if (progress) {
+                progress.style.width = '0%';
+                progress.classList.add('is-loading');
+            }
+
+            // Gracefully fade out current view
+            prevView.classList.remove('is-visible');
 
             setTimeout(() => {
-                // Swap views while curtain covers viewport
-                prevView.classList.remove('active-page', 'view-entered');
-                nextView.classList.add('active-page');
+                prevView.classList.remove('is-active');
                 window.scrollTo({ top: 0, behavior: 'instant' });
-                currentPage = pageKey;
-                updateNavPill(pageKey);
 
-                // Exit curtain upward
-                curtain.classList.remove('entering');
-                curtain.classList.add('exiting');
+                nextView.classList.add('is-active');
+                // Force reflow so browser registers initial state before animating in
+                void nextView.offsetWidth;
 
                 requestAnimationFrame(() => {
-                    nextView.classList.add('view-entered');
+                    nextView.classList.add('is-visible');
                 });
 
+                currentPage = pageKey;
+
                 setTimeout(() => {
-                    curtain.classList.remove('exiting');
+                    if (progress) {
+                        progress.classList.remove('is-loading');
+                        progress.style.width = '0%';
+                    }
                     isTransitioning = false;
-                }, 440);
-            }, 380);
+                }, 460);
+            }, 220);
         }
 
         window.addEventListener('resize', () => updateNavPill(currentPage));
 
-        // Interactive 3D Mouse-Reactive Hero Dashboard Tilt
+        // 3D Mouse-Reactive Hero Dashboard
         const heroDashboard = document.getElementById('heroDashboard');
         if (heroDashboard) {
             heroDashboard.addEventListener('mousemove', (e) => {
@@ -826,19 +890,6 @@
             heroDashboard.addEventListener('mouseleave', () => {
                 heroDashboard.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
             });
-        }
-
-        // Animated Uptime Bars
-        const uptimeBars = document.getElementById('uptimeBars');
-        if (uptimeBars) {
-            let barsHtml = '';
-            for (let i = 0; i < 42; i++) {
-                const height = 65 + Math.floor(Math.random() * 35);
-                const delay = (i * 0.06).toFixed(2);
-                const colorClass = i % 9 === 0 ? 'bg-copper/80' : 'bg-gradient-to-t from-gold/50 to-gold-light';
-                barsHtml += `<div class="uptime-bar flex-1 rounded-t-sm ${colorClass}" style="height:${height}%; animation-delay:${delay}s;"></div>`;
-            }
-            uptimeBars.innerHTML = barsHtml;
         }
 
         // Hero Platform Tabs
@@ -855,7 +906,7 @@
             ],
             hosting: [
                 { label: 'Global Uptime', value: '99.9%', sub: 'SLA Monitored' },
-                { label: 'Edge Latency', value: '<80ms', sub: 'Cloudflare Workers' },
+                { label: 'Edge Latency', value: '<68ms', sub: 'Cloudflare Workers' },
                 { label: 'Security', value: 'SSL', sub: 'Auto-Renewed HTTPS' }
             ]
         };
@@ -863,20 +914,20 @@
         function switchHeroTab(tabKey) {
             document.querySelectorAll('.hero-tab-btn').forEach(btn => {
                 btn.className = btn.dataset.tab === tabKey
-                    ? 'hero-tab-btn px-3 py-1.5 rounded-lg text-[11px] font-medium bg-gold text-navy transition-all'
-                    : 'hero-tab-btn px-3 py-1.5 rounded-lg text-[11px] font-medium bg-white/5 text-alabaster/70 hover:bg-white/10 transition-all';
+                    ? 'hero-tab-btn px-3 py-1 rounded-lg text-[10px] font-semibold bg-gold text-navy transition-all'
+                    : 'hero-tab-btn px-3 py-1 rounded-lg text-[10px] font-semibold bg-white/5 text-alabaster/70 hover:bg-white/10 transition-all';
             });
             document.getElementById('heroTabContent').innerHTML = heroTabsData[tabKey].map(item => `
-                <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
                     <div class="text-[10px] uppercase tracking-wider text-alabaster/50">${item.label}</div>
                     <div class="font-serif text-3xl text-gold-light mt-1">${item.value}</div>
-                    <div class="text-[11px] text-alabaster/65 mt-1">${item.sub}</div>
+                    <div class="text-[11px] text-alabaster/65 mt-0.5">${item.sub}</div>
                 </div>
             `).join('');
         }
         switchHeroTab('erp');
 
-        // Active ERP Portfolio Data
+        // Active ERP Suite Portfolio Data
         const erpProjects = [
             {
                 id: 'big-boy-customs',
@@ -952,17 +1003,17 @@
             }
         ];
 
-        document.getElementById('erpGrid').innerHTML = erpProjects.map((project, idx) => `
-            <article onclick="openErpModal('${project.id}')" class="spotlight-card group cursor-pointer rounded-[28px] bg-white p-8 sm:p-10 border border-navy/10 flex flex-col justify-between reveal ${idx % 2 === 1 ? 'delay-1' : ''}">
+        document.getElementById('erpGrid').innerHTML = erpProjects.map(project => `
+            <article onclick="openErpModal('${project.id}')" class="spotlight-card group cursor-pointer rounded-[28px] bg-white p-8 border border-navy/10 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between gap-4 mb-6">
+                    <div class="flex items-center justify-between gap-4 mb-5">
                         <span class="px-3.5 py-1 rounded-full bg-navy/5 text-navy text-[10px] font-semibold tracking-[0.16em] uppercase border border-navy/10">
                             ${project.category}
                         </span>
                         <span class="text-xs font-medium text-copper">${project.metrics}</span>
                     </div>
-                    <h3 class="font-serif text-3xl sm:text-4xl text-navy group-hover:text-copper transition-colors mb-4">${project.title}</h3>
-                    <p class="text-sm sm:text-base text-navy/70 font-light leading-relaxed mb-8">${project.shortDesc}</p>
+                    <h3 class="font-serif text-3xl sm:text-4xl text-navy group-hover:text-copper transition-colors mb-3">${project.title}</h3>
+                    <p class="text-sm text-navy/70 font-light leading-relaxed mb-7">${project.shortDesc}</p>
                 </div>
                 <div class="pt-5 border-t border-navy/10 flex items-center justify-between">
                     <span class="text-xs font-semibold tracking-wider uppercase text-navy/60 group-hover:text-navy transition-colors">Inspect Case Study</span>
@@ -1010,7 +1061,7 @@
             if (e.key === 'Escape') { closeErpModal(); closeConsultModal(); }
         });
 
-        // Clipboard Copy Utility
+        // Clipboard Utilities
         function copyText(text, msg) {
             const ta = document.createElement('textarea');
             ta.value = text;
@@ -1032,6 +1083,12 @@
             const brief = `Inquiry for MK Technologies (MK Infinites)\nFrom: ${document.getElementById('inqName').value.trim()}\nFocus: ${document.getElementById('inqTopic').value.trim()}\nRequirements: ${document.getElementById('inqNotes').value.trim() || 'Requesting consultation.'}\nOfficial Desk: +91 98805 11174`;
             copyText(brief, 'Inquiry brief copied! Reach us at +91 98805 11174.');
         }
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const brief = `Project Inquiry — MK Technologies (MK Infinites)\nName: ${document.getElementById('cName').value.trim()}\nBusiness: ${document.getElementById('cBiz').value.trim()}\nService: ${document.getElementById('cService').value}\nMessage: ${document.getElementById('cMessage').value.trim()}\nOfficial Desk: +91 98805 11174`;
+            copyText(brief, 'Consultation brief copied! Contact +91 98805 11174.');
+            document.getElementById('contactConfirm').classList.remove('hidden');
+        }
 
         let toastTimer;
         function showToast(msg) {
@@ -1041,35 +1098,6 @@
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none'), 3000);
         }
-
-        // Scroll-Driven Reveal Observer
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('is-visible');
-            });
-        }, { threshold: 0.12 });
-        document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
-
-        // Animated Number Counters
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                const el = entry.target;
-                const target = parseFloat(el.dataset.target);
-                const decimals = parseInt(el.dataset.decimals || '0', 10);
-                const duration = 1200;
-                const start = performance.now();
-                function tick(now) {
-                    const p = Math.min((now - start) / duration, 1);
-                    const eased = 1 - Math.pow(1 - p, 3);
-                    el.textContent = (target * eased).toFixed(decimals);
-                    if (p < 1) requestAnimationFrame(tick);
-                }
-                requestAnimationFrame(tick);
-                counterObserver.unobserve(el);
-            });
-        }, { threshold: 0.5 });
-        document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
     </script>
 </body>
 </html>
