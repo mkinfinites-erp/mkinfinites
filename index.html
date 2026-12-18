@@ -124,7 +124,7 @@
 
         /* 4. Reliable Apple-Class Multi-View Transitions */
         .page-view {
-            display: none;
+            display: none !important;
             min-height: calc(100vh - 5rem);
             padding-top: 5.5rem;
             opacity: 0;
@@ -136,8 +136,9 @@
                 filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform, filter;
         }
-        .page-view.is-active {
-            display: flex;
+        .page-view.is-active,
+        .page-view.active {
+            display: flex !important;
             flex-direction: column;
             justify-content: space-between;
         }
@@ -592,36 +593,47 @@
 
         <!-- ========================================== -->
         <!-- PAGE 4: LEADERSHIP                         -->
+        <!-- ========================================== -->
+        <section id="page-leadership" class="page-view">
+            <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 py-10 flex-1">
+                <div class="text-center max-w-2xl mx-auto mb-10 stagger-item stagger-1">
+                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-copper">Executive Leadership</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-navy mt-1">Guided by Vision &amp; Execution</h2>
+                    <p class="text-xs sm:text-sm text-navy/65 font-light mt-3">
+                        Software professionals &amp; proud alumni of <strong class="font-medium text-navy">PSG College of Technology, Coimbatore</strong> (B.Tech IT).
+                    </p>
+                </div>
+
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch stagger-item stagger-2">
                     <!-- Muralikrishnan P -->
-                    <div class="spotlight-card group rounded-[28px] bg-white p-6 sm:p-7 border border-navy/10 flex flex-col h-full items-center text-center">
-                        <div class="w-full h-[340px] sm:h-[400px] rounded-[22px] overflow-hidden border-2 border-gold/55 shadow-lg mb-6 bg-navy shrink-0">
-                            <img src="./murali.PNG" alt="Muralikrishnan P — Founder & CEO" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x700/0B192C/E8C87A?text=Muralikrishnan+P';">
+                    <div class="spotlight-card group rounded-[28px] bg-white p-6 border border-navy/10 flex flex-col items-center text-center h-full">
+                        <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-[#0B192C]/5 border-2 border-gold/55 shadow-lg mb-6">
+                            <img src="./murali.PNG" alt="Muralikrishnan P — Founder & CEO" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x750/0B192C/E8C87A?text=Muralikrishnan+P';">
                         </div>
-                        <span class="px-3.5 py-1 rounded-full bg-navy text-gold-light text-[10px] font-semibold tracking-[0.16em] uppercase border border-gold/40 mb-3">Founder &amp; CEO</span>
-                        <h3 class="font-serif text-navy mb-3 whitespace-nowrap" style="font-size: clamp(1.85rem, 2.5vw, 2.35rem); line-height: 1.15;">Muralikrishnan P</h3>
-                        <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full bg-gold/15 text-navy text-[10px] sm:text-[11px] font-medium border border-gold/35">B.Tech IT &middot; PSG College of Technology, Coimbatore</span>
-                            <span class="px-3 py-1 rounded-full bg-navy/5 text-navy/85 text-[10px] sm:text-[11px] font-medium border border-navy/10">Software Professional</span>
+                        <span class="px-3.5 py-1 rounded-full bg-navy text-gold-light text-[10px] font-semibold tracking-[0.16em] uppercase border border-gold/40 mb-2">Founder &amp; CEO</span>
+                        <h3 class="font-serif text-navy mb-2 font-normal whitespace-nowrap" style="font-size: clamp(1.75rem, 2.4vw, 2.25rem); line-height: 1.15;">Muralikrishnan P</h3>
+                        <div class="flex flex-wrap items-center justify-center gap-1.5 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full bg-navy/5 border border-navy/10 text-[10px] font-semibold tracking-wider uppercase text-navy/80">B.Tech IT &bull; PSG Tech</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-[10px] font-semibold tracking-wider uppercase text-copper">Software Professional</span>
                         </div>
                         <p class="text-xs sm:text-sm text-navy/70 font-light leading-relaxed max-w-md mt-auto">
-                            Software professional and B.Tech IT alumnus of PSG College of Technology, Coimbatore. Leads enterprise architecture, custom ERP development, cloud workflows, and strategic growth across MK Infinites and MK Technologies.
+                            B.Tech IT alumnus of PSG College of Technology, Coimbatore. Spearheading IT production &amp; cloud engineering, enterprise ERP architecture, and bespoke web platforms across MK Infinites, MK Technologies, and MK Developers.
                         </p>
                     </div>
 
                     <!-- Kavitha S R -->
-                    <div class="spotlight-card group rounded-[28px] bg-white p-6 sm:p-7 border border-navy/10 flex flex-col h-full items-center text-center">
-                        <div class="w-full h-[340px] sm:h-[400px] rounded-[22px] overflow-hidden border-2 border-gold/55 shadow-lg mb-6 bg-navy shrink-0">
-                            <img src="./kavitha.png" alt="Kavitha S R — Co-Founder & Managing Director" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x700/0B192C/E8C87A?text=Kavitha+S+R';">
+                    <div class="spotlight-card group rounded-[28px] bg-white p-6 border border-navy/10 flex flex-col items-center text-center h-full">
+                        <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-[#0B192C]/5 border-2 border-gold/55 shadow-lg mb-6">
+                            <img src="./kavitha.png" alt="Kavitha S R — Co-Founder & Managing Director" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x750/0B192C/E8C87A?text=Kavitha+S+R';">
                         </div>
-                        <span class="px-3.5 py-1 rounded-full bg-navy text-gold-light text-[10px] font-semibold tracking-[0.16em] uppercase border border-gold/40 mb-3">Co-Founder &amp; Managing Director</span>
-                        <h3 class="font-serif text-navy mb-3 whitespace-nowrap" style="font-size: clamp(1.85rem, 2.5vw, 2.35rem); line-height: 1.15;">Kavitha S R</h3>
-                        <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full bg-gold/15 text-navy text-[10px] sm:text-[11px] font-medium border border-gold/35">B.Tech IT &middot; B.Ed &middot; PSG College of Technology, Coimbatore</span>
-                            <span class="px-3 py-1 rounded-full bg-navy/5 text-navy/85 text-[10px] sm:text-[11px] font-medium border border-navy/10">Software Professional &amp; Professional Trainer</span>
+                        <span class="px-3.5 py-1 rounded-full bg-navy text-gold-light text-[10px] font-semibold tracking-[0.16em] uppercase border border-gold/40 mb-2">Co-Founder &amp; Managing Director</span>
+                        <h3 class="font-serif text-navy mb-2 font-normal whitespace-nowrap" style="font-size: clamp(1.75rem, 2.4vw, 2.25rem); line-height: 1.15;">Kavitha S R</h3>
+                        <div class="flex flex-wrap items-center justify-center gap-1.5 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full bg-navy/5 border border-navy/10 text-[10px] font-semibold tracking-wider uppercase text-navy/80">B.Tech IT &bull; PSG Tech</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-[10px] font-semibold tracking-wider uppercase text-copper">B.Ed &bull; Professional Trainer</span>
                         </div>
                         <p class="text-xs sm:text-sm text-navy/70 font-light leading-relaxed max-w-md mt-auto">
-                            Software professional, educator, and professional trainer holding a B.Tech IT from PSG College of Technology, Coimbatore and a B.Ed. Directs operations, client delivery, and technical training programs across MK Infinites.
+                            B.Tech IT alumna of PSG College of Technology, Coimbatore, and B.Ed graduate. A software professional and certified trainer driving operational excellence, client delivery governance, and long-term enterprise partnerships.
                         </p>
                     </div>
                 </div>
